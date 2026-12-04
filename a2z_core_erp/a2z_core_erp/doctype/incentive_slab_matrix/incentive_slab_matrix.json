@@ -1,0 +1,103 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "A2Z Core Erp",
+ "name": "Incentive Slab Matrix",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:matrix_name",
+ "allow_rename": 0,
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Incentive Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Incentive Finance",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Incentive Approver",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Incentive Senior Management",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "matrix_name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "description": "A short name for this matrix, for example FY 2026-27 slabs.",
+   "label": "Matrix Name"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "description": "The date from which this matrix is used. A new matrix takes over from its own start date, and old invoices keep their old rates.",
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "slabs_section",
+   "fieldtype": "Section Break",
+   "label": "Slabs"
+  },
+  {
+   "fieldname": "slabs",
+   "fieldtype": "Table",
+   "options": "Incentive Slab",
+   "reqd": 1,
+   "description": "One row for each management fee range.",
+   "label": "Slabs"
+  }
+ ],
+ "field_order": [
+  "matrix_name",
+  "effective_from",
+  "slabs_section",
+  "slabs"
+ ]
+}

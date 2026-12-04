@@ -1,0 +1,11 @@
+# Copyright (c) 2026, Auriga IT and contributors
+# For license information, please see license.txt
+
+from frappe.model.document import Document
+
+from a2z_core_erp.a2z_core_erp.sales_incentive.slab import validate_slabs
+
+
+class IncentiveSlabMatrix(Document):
+	def validate(self):
+		validate_slabs(self)

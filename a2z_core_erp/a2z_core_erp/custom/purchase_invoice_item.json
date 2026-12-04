@@ -1343,6 +1343,20 @@
    "translatable": 0,
    "unique": 0,
    "width": null
+  },
+  {
+   "doctype": "Custom Field",
+   "dt": "Purchase Invoice Item",
+   "fieldname": "incentive_sales_invoice",
+   "fieldtype": "Link",
+   "insert_after": "page_break",
+   "module": "A2Z Core Erp",
+   "name": "Purchase Invoice Item-incentive_sales_invoice",
+   "no_copy": 1,
+   "label": "Incentive Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "description": "The Sales Invoice this row pays incentive on."
   }
  ],
  "custom_perms": [],

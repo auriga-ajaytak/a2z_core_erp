@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "A2Z Core Erp",
+ "name": "Commission Team Member",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "member_type",
+   "fieldtype": "Select",
+   "options": "Internal\nExternal",
+   "reqd": 1,
+   "in_list_view": 1,
+   "default": "Internal",
+   "description": "Internal for an employee, External for a referrer who is a Supplier.",
+   "label": "Member Type"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "depends_on": "eval:doc.member_type=='Internal'",
+   "mandatory_depends_on": "eval:doc.member_type=='Internal'",
+   "in_list_view": 1,
+   "description": "An active Employee of the same Entity.",
+   "label": "Employee"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "depends_on": "eval:doc.member_type=='External'",
+   "mandatory_depends_on": "eval:doc.member_type=='External'",
+   "in_list_view": 1,
+   "description": "A Supplier that sits in the External Referral group.",
+   "label": "Supplier"
+  },
+  {
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "description": "Name of the employee or supplier. Filled by the system.",
+   "label": "Member Name"
+  },
+  {
+   "fieldname": "assigned_as",
+   "fieldtype": "Select",
+   "options": "\nOpportunity Originator\nBD Team Lead\nTechnical\nHR\nAccount Value Owner\nExternal Referrer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "The role of this person in the commission team.",
+   "label": "Assigned As"
+  },
+  {
+   "fieldname": "allocation_percent",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "2",
+   "description": "Share of the incentive. Active rows must add up to 100%.",
+   "label": "Allocation %"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Tick if the person can earn.",
+   "label": "Active"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "description": "Date from which the person can earn. Defaults to the policy start date.",
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "description": "Date after which the person cannot earn. Leave blank if open.",
+   "label": "Effective To"
+  },
+  {
+   "fieldname": "approval_note",
+   "fieldtype": "Small Text",
+   "description": "Required when a row is added after the policy is Active.",
+   "label": "Approval Note"
+  }
+ ],
+ "field_order": [
+  "member_type",
+  "employee",
+  "supplier",
+  "member_name",
+  "assigned_as",
+  "allocation_percent",
+  "active",
+  "effective_from",
+  "effective_to",
+  "approval_note"
+ ]
+}

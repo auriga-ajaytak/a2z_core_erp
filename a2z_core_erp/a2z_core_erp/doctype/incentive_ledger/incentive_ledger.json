@@ -1,0 +1,238 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "A2Z Core Erp",
+ "name": "Incentive Ledger",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "SIL-.YYYY.-.#####",
+ "track_changes": 1,
+ "title_field": "member_name",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Incentive Admin",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Incentive Senior Management",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Incentive Finance",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Incentive Approver",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "description": "The Company of the invoice.",
+   "label": "Company"
+  },
+  {
+   "fieldname": "client_site",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "description": "The Customer of the invoice.",
+   "label": "Client Site"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "The invoice that earns this amount.",
+   "label": "Sales Invoice"
+  },
+  {
+   "fieldname": "realisation_entry",
+   "fieldtype": "Link",
+   "options": "Incentive Realisation Entry",
+   "read_only": 1,
+   "description": "The receipt this row belongs to.",
+   "label": "Realisation Entry"
+  },
+  {
+   "fieldname": "realisation_date",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "description": "The date the money counted. Used for the payout cut-off.",
+   "label": "Realisation Date"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "member_type",
+   "fieldtype": "Select",
+   "options": "Internal\nExternal",
+   "read_only": 1,
+   "description": "Whether the member is an employee or an external referrer.",
+   "label": "Member Type"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "read_only": 1,
+   "description": "The employee, for an internal member.",
+   "label": "Employee"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "read_only": 1,
+   "description": "The supplier, for an external member.",
+   "label": "Supplier"
+  },
+  {
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Name of the member.",
+   "label": "Member Name"
+  },
+  {
+   "fieldname": "assigned_as",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "description": "The member's role in the frozen team on the invoice.",
+   "label": "Assigned As"
+  },
+  {
+   "fieldname": "amounts_section",
+   "fieldtype": "Section Break",
+   "label": "Amount"
+  },
+  {
+   "fieldname": "allocation_percent",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "2",
+   "description": "The member's share of the incentive on this receipt.",
+   "label": "Allocation %"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "The incentive for this member on this receipt. A minus amount takes money back.",
+   "label": "Amount"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Earned\nNot Eligible\nIn Batch\nHeld\nExcluded\nApproved\nBooked\nPaid\nClawback Pending\nRecovered\nReversed",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Where the row stands, from Earned to Paid.",
+   "label": "Status"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "read_only": 1,
+   "description": "In words, why a row is zero or minus.",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "for_full_and_final",
+   "fieldtype": "Check",
+   "label": "For Full and Final",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Clawback on an exited employee. HR recovers it in the Full and Final settlement; it is kept out of payout batches."
+  },
+  {
+   "fieldname": "payout_batch",
+   "fieldtype": "Link",
+   "options": "Incentive Payout Batch",
+   "read_only": 1,
+   "description": "The batch that picked this row.",
+   "label": "Payout Batch"
+  },
+  {
+   "fieldname": "booking_voucher_type",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "read_only": 1,
+   "description": "The kind of voucher that booked this row.",
+   "label": "Booking Voucher Type"
+  },
+  {
+   "fieldname": "booking_voucher",
+   "fieldtype": "Dynamic Link",
+   "options": "booking_voucher_type",
+   "read_only": 1,
+   "description": "The Purchase Invoice or Additional Salary that booked this row.",
+   "label": "Booking Voucher"
+  }
+ ],
+ "field_order": [
+  "company",
+  "client_site",
+  "sales_invoice",
+  "realisation_entry",
+  "realisation_date",
+  "column_break_1",
+  "member_type",
+  "employee",
+  "supplier",
+  "member_name",
+  "assigned_as",
+  "amounts_section",
+  "allocation_percent",
+  "amount",
+  "status",
+  "reason",
+  "for_full_and_final",
+  "payout_batch",
+  "booking_voucher_type",
+  "booking_voucher"
+ ]
+}
