@@ -2623,6 +2623,45 @@
    "translatable": 0,
    "unique": 0,
    "width": null
+  },
+  {
+   "doctype": "Custom Field",
+   "dt": "Purchase Invoice",
+   "fieldname": "incentive_tab",
+   "fieldtype": "Tab Break",
+   "insert_after": "remarks",
+   "module": "A2Z Core Erp",
+   "name": "Purchase Invoice-incentive_tab",
+   "no_copy": 1,
+   "label": "Sales Incentive",
+   "depends_on": "eval:doc.incentive_booking"
+  },
+  {
+   "doctype": "Custom Field",
+   "dt": "Purchase Invoice",
+   "fieldname": "incentive_booking",
+   "fieldtype": "Check",
+   "insert_after": "incentive_tab",
+   "module": "A2Z Core Erp",
+   "name": "Purchase Invoice-incentive_booking",
+   "no_copy": 1,
+   "label": "Incentive Booking",
+   "read_only": 1,
+   "description": "Ticked when this invoice pays sales incentives."
+  },
+  {
+   "doctype": "Custom Field",
+   "dt": "Purchase Invoice",
+   "fieldname": "incentive_payout_batch",
+   "fieldtype": "Link",
+   "insert_after": "incentive_booking",
+   "module": "A2Z Core Erp",
+   "name": "Purchase Invoice-incentive_payout_batch",
+   "no_copy": 1,
+   "label": "Incentive Payout Batch",
+   "options": "Incentive Payout Batch",
+   "read_only": 1,
+   "description": "The payout batch that created this invoice."
   }
  ],
  "custom_perms": [],

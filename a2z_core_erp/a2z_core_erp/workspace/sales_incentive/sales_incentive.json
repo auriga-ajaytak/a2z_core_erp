@@ -1,0 +1,249 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Sales Incentive</b></span>\", \"col\": 12}}, {\"id\": \"sc\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Shortcuts</span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Incentive Policy\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Incentive Payout Batch\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Incentive Ledger\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Incentive Realisation Entry\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pending Realisation\", \"col\": 3}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Transactions\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "money-coins-1",
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Sales Incentive",
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Setup",
+   "hidden": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Sales Incentive Policy",
+   "link_to": "Sales Incentive Policy",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Incentive Slab Matrix",
+   "link_to": "Incentive Slab Matrix",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "General Settings",
+   "link_to": "General Settings",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Transactions",
+   "hidden": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Incentive Realisation Entry",
+   "link_to": "Incentive Realisation Entry",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Incentive Ledger",
+   "link_to": "Incentive Ledger",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Incentive Payout Batch",
+   "link_to": "Incentive Payout Batch",
+   "link_type": "DocType",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Reports",
+   "hidden": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Invoice Realisation Trace",
+   "link_to": "Invoice Realisation Trace",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Sales Incentive Register",
+   "link_to": "Sales Incentive Register",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Pending Realisation",
+   "link_to": "Pending Realisation",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Member-wise Incentive Summary",
+   "link_to": "Member-wise Incentive Summary",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Lapsed Incentive",
+   "link_to": "Lapsed Incentive",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  },
+  {
+   "type": "Link",
+   "label": "Incentive Exception Queue",
+   "link_to": "Incentive Exception Queue",
+   "link_type": "Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "onboard": 0,
+   "dependencies": "",
+   "only_for": "",
+   "link_count": 0
+  }
+ ],
+ "module": "A2Z Core Erp",
+ "name": "Sales Incentive",
+ "number_cards": [],
+ "public": 1,
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Incentive Admin"
+  },
+  {
+   "role": "Incentive Senior Management"
+  },
+  {
+   "role": "Incentive Finance"
+  },
+  {
+   "role": "Incentive Approver"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 50.0,
+ "shortcuts": [
+  {
+   "label": "Sales Incentive Policy",
+   "link_to": "Sales Incentive Policy",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Blue"
+  },
+  {
+   "label": "Incentive Payout Batch",
+   "link_to": "Incentive Payout Batch",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Green"
+  },
+  {
+   "label": "Incentive Ledger",
+   "link_to": "Incentive Ledger",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey"
+  },
+  {
+   "label": "Incentive Realisation Entry",
+   "link_to": "Incentive Realisation Entry",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Orange"
+  },
+  {
+   "label": "Pending Realisation",
+   "link_to": "Pending Realisation",
+   "type": "Report",
+   "color": "Red"
+  }
+ ],
+ "title": "Sales Incentive"
+}

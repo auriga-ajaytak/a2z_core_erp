@@ -1,0 +1,49 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "A2Z Core Erp",
+ "name": "Incentive Realisation Deduction",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "deduction_type",
+   "fieldtype": "Select",
+   "options": "TDS\nGST-TDS\nSecurity Deposit or Retention\nPenalty or LD\nLabour Cess\nWrite-off\nSet-off\nOther",
+   "in_list_view": 1,
+   "description": "What kind of deduction this row is, taken from the Deduction Account Map.",
+   "label": "Deduction Type"
+  },
+  {
+   "fieldname": "deduction_account",
+   "fieldtype": "Link",
+   "options": "Account",
+   "in_list_view": 1,
+   "description": "The account the deduction was posted to.",
+   "label": "Deduction Account"
+  },
+  {
+   "fieldname": "amount_lost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "description": "The part of the invoice not received because of this deduction. It never earns incentive.",
+   "label": "Amount Lost"
+  }
+ ],
+ "field_order": [
+  "deduction_type",
+  "deduction_account",
+  "amount_lost"
+ ]
+}

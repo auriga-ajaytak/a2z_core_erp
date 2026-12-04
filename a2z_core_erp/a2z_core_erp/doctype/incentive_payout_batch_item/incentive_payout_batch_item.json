@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "A2Z Core Erp",
+ "name": "Incentive Payout Batch Item",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "ledger_row",
+   "fieldtype": "Link",
+   "options": "Incentive Ledger",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "The ledger row picked into the batch.",
+   "label": "Ledger Row"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "The Sales Invoice that earned this amount.",
+   "label": "Invoice"
+  },
+  {
+   "fieldname": "realisation_date",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "The date the money counted.",
+   "label": "Receipt Date"
+  },
+  {
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "The employee or external referrer.",
+   "label": "Member"
+  },
+  {
+   "fieldname": "amount_settled",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "How much of the invoice the receipt settled.",
+   "label": "Amount Settled"
+  },
+  {
+   "fieldname": "amount_lost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Part of the settled amount lost to deductions (TDS, write-off and so on).",
+   "label": "Deductions"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "The incentive amount of this row. A minus amount is a clawback.",
+   "label": "Amount"
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "options": "Include\nHold\nExclude",
+   "default": "Include",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Include books the row. Hold keeps it for the next batch. Exclude means it is never paid.",
+   "label": "Action"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "description": "Compulsory for Hold and Exclude. Say why.",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "member_type",
+   "fieldtype": "Select",
+   "options": "Internal\nExternal",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "Employee or external referrer.",
+   "label": "Member Type"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "The employee, for an internal member.",
+   "label": "Employee"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "The supplier, for an external member.",
+   "label": "Supplier"
+  },
+  {
+   "fieldname": "ledger_status",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "Status of the ledger row when it was picked.",
+   "label": "Ledger Status"
+  },
+  {
+   "fieldname": "realisation_entry",
+   "fieldtype": "Link",
+   "options": "Incentive Realisation Entry",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "The receipt this row belongs to.",
+   "label": "Realisation Entry"
+  }
+ ],
+ "field_order": [
+  "ledger_row",
+  "sales_invoice",
+  "realisation_date",
+  "member_name",
+  "amount_settled",
+  "amount_lost",
+  "amount",
+  "action",
+  "reason",
+  "member_type",
+  "employee",
+  "supplier",
+  "ledger_status",
+  "realisation_entry"
+ ]
+}

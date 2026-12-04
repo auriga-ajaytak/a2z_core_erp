@@ -148,6 +148,66 @@ override_doctype_class = {
 # ---------------
 # Hook on document methods and events
 
+doc_events = {
+	"General Settings": {
+		"validate": "a2z_core_erp.a2z_core_erp.sales_incentive.settings.validate_settings",
+		"on_update": "a2z_core_erp.a2z_core_erp.sales_incentive.settings.sync_role_holders",
+	},
+	"Sales Invoice": {
+		"validate": "a2z_core_erp.a2z_core_erp.sales_incentive.snapshot.freeze_policy_on_invoice",
+		"on_submit": "a2z_core_erp.a2z_core_erp.sales_incentive.realisation.on_credit_note",
+		"on_cancel": "a2z_core_erp.a2z_core_erp.sales_incentive.realisation.on_credit_note",
+		"before_cancel": "a2z_core_erp.a2z_core_erp.sales_incentive.reversal.block_cancel_if_paid",
+	},
+	"Journal Entry": {
+		"on_submit": "a2z_core_erp.a2z_core_erp.sales_incentive.realisation.on_journal_entry",
+		"on_update_after_submit": "a2z_core_erp.a2z_core_erp.sales_incentive.realisation.on_journal_entry",
+		"on_cancel": "a2z_core_erp.a2z_core_erp.sales_incentive.realisation.on_journal_entry",
+	},
+	"Payment Entry": {
+		"on_submit": [
+			"a2z_core_erp.a2z_core_erp.sales_incentive.realisation.on_payment_entry",
+			"a2z_core_erp.a2z_core_erp.sales_incentive.booking.on_payment_for_purchase_invoice",
+		],
+		"on_update_after_submit": "a2z_core_erp.a2z_core_erp.sales_incentive.realisation.on_payment_entry",
+		"on_cancel": [
+			"a2z_core_erp.a2z_core_erp.sales_incentive.realisation.on_payment_entry",
+			"a2z_core_erp.a2z_core_erp.sales_incentive.booking.on_payment_for_purchase_invoice",
+		],
+	},
+	"Purchase Invoice": {
+		"on_submit": "a2z_core_erp.a2z_core_erp.sales_incentive.booking.on_purchase_invoice_submit",
+		"on_cancel": ["a2z_core_erp.a2z_core_erp.sales_incentive.booking.on_purchase_invoice_cancel", "a2z_core_erp.a2z_core_erp.sales_incentive.reversal.on_debit_note_cancel"],
+		"on_trash": ["a2z_core_erp.a2z_core_erp.sales_incentive.booking.on_purchase_invoice_trash", "a2z_core_erp.a2z_core_erp.sales_incentive.reversal.on_debit_note_cancel"],
+	},
+	"Additional Salary": {
+		"on_submit": "a2z_core_erp.a2z_core_erp.sales_incentive.booking.on_additional_salary_submit",
+		"on_cancel": "a2z_core_erp.a2z_core_erp.sales_incentive.booking.on_additional_salary_cancel",
+	},
+	"Salary Slip": {
+		"on_submit": "a2z_core_erp.a2z_core_erp.sales_incentive.booking.on_salary_slip",
+		"on_cancel": "a2z_core_erp.a2z_core_erp.sales_incentive.booking.on_salary_slip",
+	},
+	"Bank Transaction": {
+		"on_update": "a2z_core_erp.a2z_core_erp.sales_incentive.realisation.on_bank_transaction",
+		"on_update_after_submit": "a2z_core_erp.a2z_core_erp.sales_incentive.realisation.on_bank_transaction",
+	},
+	"Employee": {
+		"on_update": "a2z_core_erp.a2z_core_erp.sales_incentive.employee_exit.on_employee_update",
+	},
+	"Supplier": {
+		"validate": "a2z_core_erp.a2z_core_erp.sales_incentive.supplier.validate_referrer",
+	},
+}
+
+fixtures = [
+	{"dt": "Role", "filters": [["name", "in", ["Incentive Admin", "Incentive Senior Management", "Incentive Finance", "Incentive Approver"]]]},
+	{"dt": "Workflow", "filters": [["name", "in", ["Sales Incentive Policy Approval", "Incentive Payout Batch Approval"]]]},
+	{"dt": "Workflow State", "filters": [["name", "in", ["Draft", "Pending Approval", "Active", "Expired", "Closed", "Certified", "Approved", "Booked", "Cancelled"]]]},
+	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Activate", "Send for Approval", "Approve", "Reject", "Close", "Certify", "Send Back", "Cancel"]]]},
+]
+
+# doc_events (template)
 # doc_events = {
 # 	"*": {
 # 		"on_update": "method",
@@ -159,6 +219,14 @@ override_doctype_class = {
 # Scheduled Tasks
 # ---------------
 
+scheduler_events = {
+	"daily": [
+		"a2z_core_erp.a2z_core_erp.sales_incentive.expiry.expire_policies",
+		"a2z_core_erp.a2z_core_erp.sales_incentive.realisation.check_pending_realisations",
+	],
+}
+
+# scheduler_events (template)
 # scheduler_events = {
 # 	"all": [
 # 		"a2z_core_erp.tasks.all"
@@ -192,9 +260,9 @@ override_doctype_class = {
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
 # along with any modifications made in other Frappe apps
-# override_doctype_dashboards = {
-# 	"Task": "a2z_core_erp.task.get_dashboard_data"
-# }
+override_doctype_dashboards = {
+	"Sales Invoice": "a2z_core_erp.a2z_core_erp.sales_incentive.dashboards.sales_invoice_dashboard",
+}
 
 # exempt linked doctypes from being automatically cancelled
 #
