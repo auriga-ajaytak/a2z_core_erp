@@ -1,0 +1,218 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Incentive Ledger",
+   "link_fieldname": "realisation_entry",
+   "group": "Sales Incentive"
+  }
+ ],
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "A2Z Core Erp",
+ "name": "Incentive Realisation Entry",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "IRE-.YYYY.-.#####",
+ "track_changes": 1,
+ "title_field": "source_voucher",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Incentive Admin",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Incentive Senior Management",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Incentive Finance",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Incentive Approver",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "The invoice this receipt paid. Blank for an unreferenced receipt waiting for Finance.",
+   "label": "Sales Invoice"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "description": "The Company of the invoice.",
+   "label": "Company"
+  },
+  {
+   "fieldname": "client_site",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "read_only": 1,
+   "description": "The Customer of the invoice, or of the receipt when it is unreferenced.",
+   "label": "Client Site"
+  },
+  {
+   "fieldname": "source_voucher_type",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "read_only": 1,
+   "description": "The kind of voucher that settled the invoice.",
+   "label": "Source Voucher Type"
+  },
+  {
+   "fieldname": "source_voucher",
+   "fieldtype": "Dynamic Link",
+   "options": "source_voucher_type",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "The Payment Entry, Journal Entry or Credit Note that settled the invoice.",
+   "label": "Source Voucher"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Awaiting Clearance\nRealised\nException\nReversed",
+   "read_only": 1,
+   "default": "Awaiting Clearance",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Awaiting Clearance, Realised, Exception or Reversed.",
+   "label": "Status"
+  },
+  {
+   "fieldname": "review_needed",
+   "fieldtype": "Check",
+   "read_only": 1,
+   "description": "Ticked when Finance should check the entry, for example when one payment covers several invoices.",
+   "label": "Review Needed"
+  },
+  {
+   "fieldname": "exception_reason",
+   "fieldtype": "Small Text",
+   "read_only": 1,
+   "description": "Why the entry is waiting in the exception queue.",
+   "label": "Exception Reason"
+  },
+  {
+   "fieldname": "amounts_section",
+   "fieldtype": "Section Break",
+   "label": "Amounts and Dates"
+  },
+  {
+   "fieldname": "amount_settled",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "How much of the invoice this receipt settled, including any part lost to deductions.",
+   "label": "Amount Settled"
+  },
+  {
+   "fieldname": "amount_received",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Money that actually reached an eligible account.",
+   "label": "Amount Received"
+  },
+  {
+   "fieldname": "receiving_account",
+   "fieldtype": "Link",
+   "options": "Account",
+   "read_only": 1,
+   "description": "The eligible account that received the money.",
+   "label": "Receiving Account"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clearance_date",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "description": "The date the bank cleared the money. Blank for a cash receipt.",
+   "label": "Clearance Date"
+  },
+  {
+   "fieldname": "realisation_date",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "description": "The date from which the money counts. For a bank receipt it is the clearance date, or the later allocation date for an advance. For cash it is the voucher date.",
+   "label": "Realisation Date"
+  },
+  {
+   "fieldname": "deductions_section",
+   "fieldtype": "Section Break",
+   "label": "Deductions"
+  },
+  {
+   "fieldname": "deductions",
+   "fieldtype": "Table",
+   "options": "Incentive Realisation Deduction",
+   "read_only": 1,
+   "description": "Parts of the settled amount that were not received.",
+   "label": "Deductions"
+  }
+ ],
+ "field_order": [
+  "sales_invoice",
+  "company",
+  "client_site",
+  "source_voucher_type",
+  "source_voucher",
+  "column_break_1",
+  "status",
+  "review_needed",
+  "exception_reason",
+  "amounts_section",
+  "amount_settled",
+  "amount_received",
+  "receiving_account",
+  "column_break_2",
+  "clearance_date",
+  "realisation_date",
+  "deductions_section",
+  "deductions"
+ ]
+}

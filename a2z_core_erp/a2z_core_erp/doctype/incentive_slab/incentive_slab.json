@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "A2Z Core Erp",
+ "name": "Incentive Slab",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "fee_from",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "2",
+   "description": "Lowest management fee in this range (included). The first range starts at the Exception Fee Below value in General Settings (5% at first).",
+   "label": "Fee From (%)"
+  },
+  {
+   "fieldname": "fee_to",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "precision": "2",
+   "description": "Management fee where this range ends (not included). Ranges cannot overlap. Leave blank for the last, open-ended range.",
+   "label": "Fee To (%)"
+  },
+  {
+   "fieldname": "internal_rate",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "4",
+   "description": "Net commission rate when an employee brought the client site.",
+   "label": "Internal Rate (%)"
+  },
+  {
+   "fieldname": "external_rate",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "4",
+   "description": "Net commission rate when an external referrer brought the client site.",
+   "label": "External Rate (%)"
+  }
+ ],
+ "field_order": [
+  "fee_from",
+  "fee_to",
+  "internal_rate",
+  "external_rate"
+ ]
+}

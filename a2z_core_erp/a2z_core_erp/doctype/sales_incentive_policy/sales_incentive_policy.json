@@ -1,0 +1,212 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "A2Z Core Erp",
+ "name": "Sales Incentive Policy",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "SIP-.YYYY.-.####",
+ "track_changes": 1,
+ "title_field": "client_site",
+ "permissions": [
+  {
+   "role": "Incentive Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Incentive Senior Management",
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Incentive Finance",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Incentive Approver",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "entity",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "The Company. Decides which client sites and employees can be picked.",
+   "label": "Entity"
+  },
+  {
+   "fieldname": "client_site",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "The Customer for the site, filtered by Entity.",
+   "label": "Client Site"
+  },
+  {
+   "fieldname": "referred_by",
+   "fieldtype": "Select",
+   "options": "Internal\nExternal",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Internal if an employee brought the site, External if a referrer did.",
+   "label": "Referred By"
+  },
+  {
+   "fieldname": "applied_management_fee",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "precision": "2",
+   "description": "The fixed fee % agreed for this site.",
+   "label": "Applied Management Fee (%)"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "description": "Policy start date.",
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "description": "Policy end date. Leave blank while the policy is open.",
+   "label": "Effective To"
+  },
+  {
+   "fieldname": "net_commission_rate",
+   "fieldtype": "Float",
+   "precision": "4",
+   "read_only_depends_on": "eval:!doc.is_exception",
+   "description": "Picked from the slab matrix using the fee and Referred By. For an exception policy (fee below the limit) the Incentive Admin enters it.",
+   "label": "Net Commission Rate (%)"
+  },
+  {
+   "fieldname": "internal_team_eligible",
+   "fieldtype": "Check",
+   "depends_on": "eval:doc.referred_by=='External'",
+   "description": "Tick if the internal team of this site also earns on an External policy. Records management's decision.",
+   "label": "Internal Team Eligible"
+  },
+  {
+   "fieldname": "is_exception",
+   "fieldtype": "Check",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Set by the system when the fee is below the Exception Fee Below limit. Needs Senior Management approval.",
+   "label": "Exception Policy"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Draft\nPending Approval\nActive\nExpired\nClosed",
+   "default": "Draft",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Draft, Pending Approval, Active, Expired or Closed.",
+   "label": "Status"
+  },
+  {
+   "fieldname": "matrix_used",
+   "fieldtype": "Link",
+   "options": "Incentive Slab Matrix",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "The slab matrix the rate was picked from. Filled by the system.",
+   "label": "Slab Matrix Used"
+  },
+  {
+   "fieldname": "exception_section",
+   "fieldtype": "Section Break",
+   "depends_on": "eval:doc.is_exception",
+   "label": "Exception Approval"
+  },
+  {
+   "fieldname": "exception_approval_note",
+   "fieldtype": "Small Text",
+   "description": "Filled from the pop-up when Senior Management presses Approve. Required to approve an exception policy.",
+   "label": "Approval Note",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "team_section",
+   "fieldtype": "Section Break",
+   "label": "Commission Team"
+  },
+  {
+   "fieldname": "commission_team",
+   "fieldtype": "Table",
+   "options": "Commission Team Member",
+   "reqd": 1,
+   "description": "People who share the incentive. Active shares must add up to 100%.",
+   "label": "Commission Team"
+  }
+ ],
+ "field_order": [
+  "entity",
+  "client_site",
+  "referred_by",
+  "applied_management_fee",
+  "column_break_1",
+  "effective_from",
+  "effective_to",
+  "net_commission_rate",
+  "internal_team_eligible",
+  "is_exception",
+  "status",
+  "matrix_used",
+  "exception_section",
+  "exception_approval_note",
+  "team_section",
+  "commission_team"
+ ]
+}

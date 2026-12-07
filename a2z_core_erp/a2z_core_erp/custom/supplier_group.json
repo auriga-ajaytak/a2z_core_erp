@@ -63,6 +63,18 @@
    "translatable": 0,
    "unique": 0,
    "width": null
+  },
+  {
+   "doctype": "Custom Field",
+   "dt": "Supplier Group",
+   "fieldname": "is_external_referral_group",
+   "fieldtype": "Check",
+   "label": "Is External Referral Group",
+   "insert_after": "is_group",
+   "default": "0",
+   "description": "Tick this for the group that holds external referrers. Only suppliers of this group can join a policy team as External members.",
+   "module": "A2Z Core Erp",
+   "name": "Supplier Group-is_external_referral_group"
   }
  ],
  "custom_perms": [],

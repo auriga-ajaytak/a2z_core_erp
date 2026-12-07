@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "A2Z Core Erp",
+ "name": "Incentive Payout Member Summary",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "member_type",
+   "fieldtype": "Select",
+   "options": "Internal\nExternal",
+   "read_only": 1,
+   "description": "Employee or external referrer.",
+   "label": "Member Type"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "read_only": 1,
+   "description": "The employee, for an internal member.",
+   "label": "Employee"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "read_only": 1,
+   "description": "The supplier, for an external member.",
+   "label": "Supplier"
+  },
+  {
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "The employee or external referrer.",
+   "label": "Member"
+  },
+  {
+   "fieldname": "earned",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Included earnings of this member in the batch.",
+   "label": "Earned"
+  },
+  {
+   "fieldname": "clawback_netted",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Recoveries taken from this member's earnings in this batch.",
+   "label": "Clawback Netted"
+  },
+  {
+   "fieldname": "net_payable",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "What will be booked for this member.",
+   "label": "Net Payable"
+  },
+  {
+   "fieldname": "recovery_amount",
+   "fieldtype": "Currency",
+   "label": "Recovery by Deduction",
+   "read_only": 1,
+   "description": "Clawback above this employee's earnings, recovered through the Incentive Recovery salary component."
+  },
+  {
+   "fieldname": "booking_voucher_type",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "description": "The kind of voucher that booked this amount.",
+   "label": "Booking Voucher Type"
+  },
+  {
+   "fieldname": "booking_voucher",
+   "fieldtype": "Dynamic Link",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "The Purchase Invoice or Additional Salary that booked this amount.",
+   "label": "Booking Voucher",
+   "options": "booking_voucher_type",
+   "allow_on_submit": 1
+  }
+ ],
+ "field_order": [
+  "member_type",
+  "employee",
+  "supplier",
+  "member_name",
+  "earned",
+  "clawback_netted",
+  "net_payable",
+  "recovery_amount",
+  "booking_voucher_type",
+  "booking_voucher"
+ ]
+}
